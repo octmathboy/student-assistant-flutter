@@ -371,7 +371,7 @@ Future<void> classDialog(BuildContext ctx, [ClassSession? c]) async {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             TextField(controller: title, decoration: const InputDecoration(labelText: 'Subject / class')),
             DropdownButtonFormField<int>(
-              value: day,
+              initialValue: day,
               decoration: const InputDecoration(labelText: 'Day'),
               items: [for (var i = 0; i < 7; i++) DropdownMenuItem(value: i, child: Text(days[i]))],
               onChanged: (v) => setS(() => day = v!),
@@ -684,7 +684,7 @@ Future<void> expenseDialog(BuildContext ctx) async {
               decoration: const InputDecoration(labelText: 'Amount'),
             ),
             DropdownButtonFormField<String>(
-              value: cat,
+              initialValue: cat,
               decoration: const InputDecoration(labelText: 'Category'),
               items: [for (final c in app.categories) DropdownMenuItem(value: c, child: Text(c))],
               onChanged: (v) => setS(() => cat = v!),
